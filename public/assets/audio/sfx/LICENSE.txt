@@ -1,0 +1,10 @@
+Sound effects — sourced from one of the approved free sources:
+  * Kenney Audio Packs (https://kenney.nl/assets) — CC0.
+  * Freesound.org (CC0 entries only).
+  * Sonniss GDC bundles — royalty-free.
+  * Zapsplat (free tier, per-file attribution as required).
+
+Record each SFX file's title, author, source URL, and license on a line below
+before committing the audio file.
+
+--- Per-file credit list starts here ---

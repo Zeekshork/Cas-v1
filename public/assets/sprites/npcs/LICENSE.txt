@@ -1,0 +1,4 @@
+NPC sprite assets — sources to be recorded per-asset when added.
+Always paste the original author's README/license text here before committing art.
+
+--- Per-asset license text starts here ---

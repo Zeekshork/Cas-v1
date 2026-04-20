@@ -1,0 +1,67 @@
+/* Base page styles — the canvas fills the viewport, everything else is
+   a DOM overlay for menus (pause, options, journal) that layer above it. */
+
+:root {
+  color-scheme: dark;
+  --crimson: #a11a2f;
+  --silver: #c7c9d1;
+  --parchment: #d6c9a6;
+  --shadow: #1a1226;
+  --bg: #0a0714;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-family: 'IM Fell English SC', Georgia, serif;
+  color: var(--silver);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* DOM overlay for menus. Hidden by default; scenes toggle [aria-hidden]. */
+#dom-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#dom-overlay[aria-hidden='false'] {
+  pointer-events: auto;
+  background: rgba(10, 7, 20, 0.72);
+}
+
+/* Respect user's motion preference — disable screen shake / pulse tweens. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale: 0;
+  }
+}

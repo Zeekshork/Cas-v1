@@ -1,0 +1,11 @@
+Music — sourced from one of the approved free sources:
+  * Eric Matyas / SoundImage.org (https://soundimage.org) — free with credit.
+  * Kevin MacLeod / Incompetech (https://incompetech.com) — CC-BY 4.0.
+  * Juhani Junkala / OpenGameArt — CC0.
+  * FreePD.com — CC0 / public domain.
+  * Sonniss GDC bundles — royalty-free.
+
+Record each track's title, author, source URL, and license on a line below
+before committing the .ogg/.mp3 file.
+
+--- Per-track credit list starts here ---

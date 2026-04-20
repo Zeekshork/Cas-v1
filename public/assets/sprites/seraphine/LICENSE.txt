@@ -1,0 +1,7 @@
+Seraphine sprite assets — sourced from LuizMelo's "Huntress" / "Huntress 2" pack
+(https://luizmelo.itch.io/). Free for commercial use with credit.
+
+Add the downloaded asset files to this folder and paste the author's
+original README/license text below before committing.
+
+--- Author license text starts here ---

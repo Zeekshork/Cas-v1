@@ -1,0 +1,8 @@
+UI assets — sourced from:
+  * Kenney UI Pack (RPG Expansion) (https://kenney.nl/assets) — CC0.
+  * OpenGameArt 9-slice frames under CC0.
+  * game-icons.net — CC-BY 3.0 (convert SVG to PNG before committing).
+
+Record per-asset credits below.
+
+--- Per-asset credit list starts here ---

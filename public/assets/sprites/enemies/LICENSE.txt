@@ -1,0 +1,7 @@
+Enemy sprite assets — sourced from LuizMelo's "Evil Wizard 2",
+"Skeleton Pack", "Ghost Pack", "Minotaur" (https://luizmelo.itch.io/).
+Free for commercial use with credit.
+
+Paste the author's original README/license text below before committing art.
+
+--- Author license text starts here ---

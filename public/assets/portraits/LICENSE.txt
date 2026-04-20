@@ -1,0 +1,8 @@
+Portrait assets — sources to be recorded per-portrait when added. Candidates:
+  * LuizMelo character idle poses rendered large.
+  * OpenGameArt LPC portraits (verify CC-BY-SA compatibility before use).
+  * itch.io free + commercial-OK portrait packs (DevilsWork.shop, Penzilla, Sutemo).
+
+Paste the author's original README/license text here before committing art.
+
+--- Per-asset license text starts here ---

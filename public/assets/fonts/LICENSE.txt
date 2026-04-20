@@ -1,0 +1,10 @@
+Fonts — only OFL / public-domain / free-for-commercial fonts allowed.
+  * IM Fell English SC — SIL Open Font License (OFL). Google Fonts.
+  * UnifrakturCook — OFL. Google Fonts.
+  * Alagard pixel font by Hewett Tsoi — free, OpenGameArt.
+  * Press Start 2P — OFL. Google Fonts.
+
+Before committing a .ttf/.otf/.woff2 file here, verify its license allows
+web @font-face embedding (OFL allows this). Paste the font's license text below.
+
+--- Per-font license text starts here ---

@@ -5,6 +5,7 @@ import { BootScene } from './scenes/BootScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { GameScene } from './scenes/GameScene.js';
+import { DemoScene } from './scenes/DemoScene.js';
 import { DialogueScene } from './scenes/DialogueScene.js';
 import { UIScene } from './scenes/UIScene.js';
 
@@ -37,6 +38,6 @@ waitForFonts().then(() => {
       default: 'arcade',
       arcade: { gravity: { y: GRAVITY_Y }, debug: false },
     },
-    scene: [BootScene, PreloadScene, TitleScene, GameScene, DialogueScene, UIScene],
+    scene: [BootScene, PreloadScene, TitleScene, GameScene, DemoScene, DialogueScene, UIScene],
   });
 });

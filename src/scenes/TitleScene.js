@@ -76,12 +76,11 @@ export class TitleScene extends Phaser.Scene {
       ease: 'Sine.InOut',
     });
 
-    // First user gesture unlocks audio per browser autoplay policies.
+    // First user gesture unlocks audio per browser autoplay policies, then
+    // boots the movement demo scene so we can validate input + animation.
     this.input.once('pointerdown', async () => {
       await audioManager.unlock();
-      // Phase 0 stops here — Phase 6 will start a GameScene with the
-      // Hollowmere village tilemap. For now, just flash the prompt.
-      prompt.setText('— The castle waits —');
+      this.scene.start('DemoScene');
     });
 
     // Build-version label in a corner is useful during development.

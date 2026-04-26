@@ -47,6 +47,9 @@ export class DemoScene extends Phaser.Scene {
   create() {
     if (this._needsPlaceholder) this._buildPlaceholderSheet();
 
+    // Allow several simultaneous touches: D-pad + jump + run can overlap.
+    this.input.addPointer(3);
+
     this.cameras.main.setBackgroundColor(COLORS.background);
 
     this._drawBackdrop();
@@ -76,9 +79,10 @@ export class DemoScene extends Phaser.Scene {
     this.cameras.main.startFollow(this.player, true, 0.15, 0.15);
 
     this.keys = inputManager.createCursors(this);
+    this.touch = this._buildTouchControls();
 
     this.add
-      .text(8, 8, 'Move: A/D or ←/→   ·   Run: Shift   ·   Jump: Space/W/↑', {
+      .text(8, 8, 'Keys A/D · Shift run · Space jump   —   or use the on-screen pads', {
         fontFamily: '"IM Fell English SC", Georgia, serif',
         fontSize: '12px',
         color: '#c7c9d1',
@@ -98,13 +102,15 @@ export class DemoScene extends Phaser.Scene {
 
   update() {
     const k = this.keys;
+    const t = this.touch.state;
     const body = this.player.body;
     const onGround = body.blocked.down || body.touching.down;
 
-    const left = isDown(k.left);
-    const right = isDown(k.right);
-    const running = isDown(k.dash);
-    const jumpPressed = justDown(this, k.jump) || justDown(this, k.up);
+    const left = isDown(k.left) || t.left;
+    const right = isDown(k.right) || t.right;
+    const running = isDown(k.dash) || t.run;
+    const jumpPressed =
+      justDown(this, k.jump) || justDown(this, k.up) || this.touch.consumeJump();
 
     const speed = running ? RUN_SPEED : WALK_SPEED;
     let vx = 0;
@@ -135,6 +141,89 @@ export class DemoScene extends Phaser.Scene {
       `state: ${nextAnim.replace('sera-', '')}` +
         (onGround ? '' : '  (airborne)'),
     );
+  }
+
+  _buildTouchControls() {
+    // On-screen pads — left D-pad, right action cluster. Always rendered (a
+    // tap on a desktop works fine too); they sit on top of the game world via
+    // setScrollFactor(0) so they stay glued to the camera.
+    const state = { left: false, right: false, run: false };
+    let jumpEdge = false;
+
+    const Y = GAME_HEIGHT - 46;
+    const PAD_R = 30;
+
+    const dpadLeft = this._makeButton(40, Y, PAD_R, '◄');
+    const dpadRight = this._makeButton(112, Y, PAD_R, '►');
+    const runBtn = this._makeButton(GAME_WIDTH - 112, Y, PAD_R, 'RUN');
+    const jumpBtn = this._makeButton(GAME_WIDTH - 40, Y, PAD_R, '↑');
+
+    const bind = (btn, onDown, onUp) => {
+      btn.zone.on('pointerdown', () => {
+        btn.bg.setFillStyle(0xa11a2f, 0.55);
+        onDown();
+      });
+      const release = () => {
+        btn.bg.setFillStyle(0xc7c9d1, 0.18);
+        onUp();
+      };
+      btn.zone.on('pointerup', release);
+      btn.zone.on('pointerout', release);
+      btn.zone.on('pointerupoutside', release);
+    };
+
+    bind(
+      dpadLeft,
+      () => (state.left = true),
+      () => (state.left = false),
+    );
+    bind(
+      dpadRight,
+      () => (state.right = true),
+      () => (state.right = false),
+    );
+    bind(
+      runBtn,
+      () => (state.run = true),
+      () => (state.run = false),
+    );
+    bind(
+      jumpBtn,
+      () => (jumpEdge = true),
+      () => {},
+    );
+
+    return {
+      state,
+      consumeJump() {
+        if (!jumpEdge) return false;
+        jumpEdge = false;
+        return true;
+      },
+    };
+  }
+
+  _makeButton(x, y, r, label) {
+    const bg = this.add
+      .circle(x, y, r, 0xc7c9d1, 0.18)
+      .setStrokeStyle(2, 0xc7c9d1, 0.55)
+      .setScrollFactor(0)
+      .setDepth(100);
+    const text = this.add
+      .text(x, y, label, {
+        fontFamily: '"IM Fell English SC", Georgia, serif',
+        fontSize: '16px',
+        color: '#c7c9d1',
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(101);
+    const zone = this.add
+      .zone(x, y, r * 2.4, r * 2.4)
+      .setScrollFactor(0)
+      .setDepth(102)
+      .setInteractive({ useHandCursor: true });
+    return { bg, text, zone };
   }
 
   _buildAnims() {
